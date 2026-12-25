@@ -29,7 +29,7 @@
     },
     {
       "label": "Open the clip motion read-me",
-      "detail": "Opens the plain-language page about the red and green clip program.",
+      "detail": "Opens the plain-language page about the red and blue clip program.",
       "type": "shell",
       "command": "open clip-motion/README.md",
       "presentation": { "reveal": "silent" },

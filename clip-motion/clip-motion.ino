@@ -1,4 +1,4 @@
-// Cuff Coach clip: moving = red, still = green.
+// Cuff Coach clip: moving = red, still = blue.
 //
 // Board: a Feather-style nRF52840 board with a built-in color light.
 // Sensor: a 3-axis motion sensor (LIS3DH) on the I2C pins.
@@ -8,8 +8,10 @@
 //
 // Light:
 //   red   = moving
-//   green = still
-//   blue blink = the motion sensor did not answer
+//   blue  = still
+//   purple blink = the motion sensor did not answer
+//
+// Still is blue, not green: still does not mean the cuff is in place.
 //
 // The color light needs the "Adafruit NeoPixel" library. Without it, set
 // USE_COLOR_PIXEL to 0 below: the board's small red light then means moving
@@ -101,15 +103,15 @@ static void show(uint8_t red, uint8_t green, uint8_t blue) {
   pixel.setPixelColor(0, pixel.Color(red, green, blue));
   pixel.show();
 #else
-  // Two small lights: red = moving, blue = still. Both on = no sensor.
-  const bool no_sensor = blue > 0;
-  digitalWrite(LED_RED, (red > 0 || no_sensor) ? LED_STATE_ON : !LED_STATE_ON);
-  digitalWrite(LED_BLUE, (green > 0 || no_sensor) ? LED_STATE_ON : !LED_STATE_ON);
+  // Two small lights: red = moving, blue = still. Both blinking = no sensor.
+  (void)green;
+  digitalWrite(LED_RED, red > 0 ? LED_STATE_ON : !LED_STATE_ON);
+  digitalWrite(LED_BLUE, blue > 0 ? LED_STATE_ON : !LED_STATE_ON);
 #endif
 }
 
 static void show_state(clipmotion::ClipState state) {
-  if (state == clipmotion::STILL) show(0, 40, 0);
+  if (state == clipmotion::STILL) show(0, 0, 40);
   else show(40, 0, 0);
 }
 
@@ -135,9 +137,9 @@ void loop() {
   const uint32_t now = millis();
 
   if (sensor_address == 0) {
-    // No sensor: blink blue and look again every 2 seconds.
+    // No sensor: blink purple and look again every 2 seconds.
     const bool on = (now / 500) % 2 == 0;
-    show(0, 0, on ? 40 : 0);
+    show(on ? 40 : 0, 0, on ? 40 : 0);
     if (now - last_retry_ms >= RETRY_EVERY_MS) {
       last_retry_ms = now;
       if (find_sensor()) Serial.println("motion sensor found");

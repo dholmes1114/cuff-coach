@@ -20,7 +20,7 @@ Next I'm printing a smaller clip, because the first one is hard to put on with 1
 
 ## Clip motion
 
-[clip-motion/](clip-motion/) has a small program for the clip: red when it's moving, green when it's still. The deciding is tested on a laptop; it has not run on the board yet.
+[clip-motion/](clip-motion/) has a small program for the clip: red when it's moving, blue when it's still. Still does not mean the cuff is in place. The deciding is tested on a laptop; it has not run on the board yet.
 
 ## App logic
 
