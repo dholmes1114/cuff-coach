@@ -1,0 +1,18 @@
+name: clip motion tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile the tests
+        run: g++ -std=c++17 -Wall -Wextra -Werror -O1 -o "$RUNNER_TEMP/test_motion" clip-motion/tests/test_motion_logic.cpp
+      - name: Run the tests
+        run: "$RUNNER_TEMP/test_motion"

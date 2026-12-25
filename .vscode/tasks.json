@@ -1,0 +1,39 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Check everything (narrated)",
+      "detail": "Runs the clip motion tests and the app logic tests, one step at a time. Changes no project files.",
+      "type": "shell",
+      "command": "./check.sh",
+      "group": { "kind": "test", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run the tests and keep watching",
+      "detail": "Runs the check again every time a file in clip-motion is saved. Stop with Ctrl-C.",
+      "type": "shell",
+      "command": "last=''; while true; do now=$(cat clip-motion/*.h clip-motion/*.ino clip-motion/tests/*.cpp | cksum); if [ \"$now\" != \"$last\" ]; then last=\"$now\"; clear; ./check.sh; echo; echo 'Watching for saved changes...'; fi; sleep 2; done",
+      "isBackground": true,
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run the app logic tests",
+      "detail": "Runs the 37 tests for the app's math on this Mac. No phone needed.",
+      "type": "shell",
+      "command": "swift test --package-path app-logic 2>&1 | tail -n 12",
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Open the clip motion read-me",
+      "detail": "Opens the plain-language page about the red and green clip program.",
+      "type": "shell",
+      "command": "open clip-motion/README.md",
+      "presentation": { "reveal": "silent" },
+      "problemMatcher": []
+    }
+  ]
+}

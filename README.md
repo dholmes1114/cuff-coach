@@ -17,3 +17,11 @@ Next I'm printing a smaller clip, because the first one is hard to put on with 1
 ## Marker sheet
 
 [marker-sheet-50mm.pdf](marker-sheet-50mm.pdf) has the 50 mm code. Print it at 100% and check the 100 mm line with a ruler.
+
+## Clip motion
+
+[clip-motion/](clip-motion/) has a small program for the clip: red when it's moving, green when it's still. The deciding is tested on a laptop; it has not run on the board yet.
+
+## App logic
+
+[app-logic/](app-logic/) has the plain math behind the phone app, with 37 tests. The camera and screen code are not in this repository.
