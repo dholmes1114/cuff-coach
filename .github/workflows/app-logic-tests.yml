@@ -9,7 +9,9 @@ permissions:
 
 jobs:
   test:
-    runs-on: macos-15
+    # Linux, because the math needs no Apple frameworks and Linux runners do not queue.
+    runs-on: ubuntu-latest
+    container: swift:6.0
     steps:
       - uses: actions/checkout@v4
       - name: Run the tests
